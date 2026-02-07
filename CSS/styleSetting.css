@@ -1,0 +1,70 @@
+.settingDataContent{
+	z-index: 2;
+	width: 100%;
+	padding: 10px 20px;
+	display: none;
+}
+.settingData__title, .statisticsData__title, .historyData__title{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.settingData__titleCont, .statisticsData__titleCont, .historyData__titleCont{
+	font-size: 24px;
+	font-weight: bold;
+}
+.settingData__cl, .openTask__cl, .openTask__delete, .openTask__edit, .openTask__completed, .statisticsData__cl, .historyData__close{
+	width: 20px;
+	height: 20px;
+	padding: 5px;
+}
+.settingData__cl:hover, .openTask__cl:hover, .openTask__delete:hover, .openTask__edit:hover, .openTask__completed:hover, .statisticsData__cl:hover, .historyData__close:hover{
+	background: rgb(0, 0, 0, 0.1);
+	border-radius: 50px;
+}
+.setingItem{
+	background: #dcdcdc;
+	padding: 20px 10px 10px 10px;
+	margin-top: 10px;
+	border-radius: 3px;
+}
+.radioBtn{
+	background-color: initial;
+	cursor: inherit;
+}
+.radioBtn:focus {
+    outline: none; 
+    background-color: blue;
+    color: white;
+    border-color: blue;
+}
+.setting-form{
+	margin-top: 10px;	
+}
+.lableForSetting{
+	font-size: 20px;
+}
+.themeName{
+	font-size: 18px;
+	color: rgba(0, 0, 0, 0.9);
+}
+
+
+#settingExit{
+	display: flex;
+	justify-content: right;
+	margin-top: 10px;
+}
+#apply_settings{
+	padding: 10px 20px;
+	background: rgba(0, 0, 255, 0.3);
+	border: none;
+	transition: background 1s;
+	border: 1px solid rgba(0, 0, 255, 0.3);
+}
+#apply_settings:active{
+	border: 1px solid lightblue;
+}
+#apply_settings:hover{
+	background: rgba(0, 0, 255, 0.4);
+}

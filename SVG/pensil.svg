@@ -1,0 +1,14 @@
+<svg version="1.1" viewBox="0.0 0.0 960.0 720.0" fill="none" stroke="none" stroke-linecap="square" stroke-miterlimit="10" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <!-- Область обрезки -->
+  <clipPath id="p.0">
+    <path d="M0 0h960v720H0V0z" clip-rule="nonzero"/>
+  </clipPath>
+  <g clip-path="url(#p.0)">
+    <!-- Полностью черная основная форма -->
+    <path fill="#000000" d="M817.78 0L42.67 567.12 0 720l195.56-2.47 764.44-572.04z" fill-rule="evenodd"/>
+    <!-- Полностью черный контур -->
+    <path stroke="#000000" stroke-width="12" stroke-linejoin="round" stroke-linecap="butt" d="M817.78 0L42.67 567.12 0 720l195.56-2.47 764.44-572.04z" fill-rule="evenodd"/>
+    <!-- Полностью черная линия внутри -->
+    <path stroke="#000000" stroke-width="12" stroke-linejoin="round" stroke-linecap="butt" d="M737.97 64.69l136.57 141.35" fill-rule="evenodd"/>
+  </g>
+</svg>

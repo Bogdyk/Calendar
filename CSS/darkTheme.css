@@ -1,0 +1,97 @@
+/**{
+    transition: background 0.5s;
+}*/
+.theme-colorDark{
+	color: #fff;
+}
+.theme-colorDark:selection {
+  background: yellow;
+/*  color: black; /* цвет текста при выделении */*/
+}
+.theme-bkDark{
+	background: #000;
+}
+.theme-bkCard{
+	background: rgba(32, 33, 36, 1.0);
+}
+.theme-bktransparent{
+	background-color: #000;
+}
+.theme-bkWhile{
+	background: #fff;
+}
+.svgTheme{
+	fill: white;
+}
+.imgTheme{
+	filter: invert(1);
+}
+
+.dayName{
+	color: #dcdcdc;
+}
+.data-product, .day{
+	border-right: 1px solid #fff;
+}
+.thisDate, .dataCalendar{
+	border-top: 1px solid #fff;
+	border-bottom: 1px solid #fff;
+}
+.thisDate__noteData:hover, .thisDate__taskBody:hover{
+    background-color: #dcdcdc;
+}
+.data-product > div > div:hover{
+    background: #dddd;
+}
+.dataThisDate{
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+.dontTask{
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.5);
+    background: red;
+}
+.dontTask:hover{
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);;
+}
+.inpDataTask, .textTaskData, .inpTimeData{
+	background: #9a9a9a;
+}
+.newTaskCreate__close > svg:hover, .thisDate__close > svg:hover, .settingData__close > svg:hover, .statisticsData__cl:hover{
+	background-color: #dcdcdc;
+	border-radius: 50px;
+}
+.animationLoad{
+	background: #000;
+}
+.setingItem{
+	background: rgba(32, 33, 36, 1.0);
+}
+.bekThisDate{
+	background: #dcdc;
+}
+.bekThisDate:hover{
+	background: #dcdcdc;
+}
+#chartContainer{
+	border-left: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+}
+.itemMenuEl {
+	background-color: #151515;
+	color: #fff;
+}
+.itemMenuEl:hover {
+    background-color: #393939;
+}
+.findOfDate__name span {
+    color: #fff;
+}
+div.findOfDate__startDate, div.findOfDate__endDate{
+    color: #fff;
+}
+.numDay{
+	color: #fff;
+}
+thead > tr > th{
+    color: #bbb;
+}

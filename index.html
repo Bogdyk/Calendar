@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+	<meta charset='UTF-8'>
+	<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+	<title>
+		Календарь
+	</title>
+
+	<style>
+		*{
+		    transition: background 0.5s,color: 0.5s;
+		}
+	</style>	
+	<link rel='stylesheet' href='CSS/rezet.css'>
+	<link rel='stylesheet' href='CSS/style.css'>
+	<link rel='stylesheet' href='CSS/styleSetting.css'>
+	<!-- <link rel="stylesheet" href="CSS/darkTheme.css" id="darkTheme"> -->
+
+</head>
+<body>
+	<div class='animationLoad'>
+		<img class='animationIcon' src='SVG/calendar-icon.svg' alt=''>
+	</div>
+	<div class="controlStorageBody">
+		<div class="controlStorage">
+			<div class="controlName">
+				Управление хранилищем
+			</div>
+			<div class="clearStorage">
+				<div class="clearDontActiveEl">
+					<div class="dontActiveBtn">
+						<button id="clearDontActive">Удалить все старые</button>
+						<div class="progressBarContainer" id="progressOldContainer" style="display:none; margin-top: 10px;">
+						  	<div class="progressBar" id="progressOldBar">0% — Готовимся...</div>
+						</div>
+					</div>
+					*Удаляются все неактивные заметки/задачи начиная с вчерашнего дня.
+				</div>
+				<div class="allClearData">
+					<div class="allClearBtn">
+						<button id="allClear">Удалить все</button>
+						<div class="progressBarContainer" id="progressAllContainer" style="display:none; margin-top: 10px;">
+						  	<div class="progressBar" id="progressAllBar">0% — Готовимся...</div>
+						</div>
+					</div>
+					*Удаляются все заметки/задачи с хранилища.
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class='container theme-bkDark'>
+		<div class='data-product theme-bkDark'>
+			<div class="container1Menu">
+				<div class='accountData no-select'>
+					<div class='accountData__img'>
+						<img src='SVG/data-user.png' alt='' width='30'>
+					</div>
+					<div class='accountData-name theme-colorDark'>
+						Аккаунт
+					</div>
+				</div>
+				<div class='calendarData no-select'>
+					<div class='calendarData__img'>
+						<img src='SVG/calendar-icon.svg' alt='' width='30'>
+					</div>
+					<div class='calendarData__text theme-colorDark'>
+						Календарь
+					</div>
+				</div>
+				<div class='settingsData no-select'>
+					<div class='settingsData__img'>
+						<img src='SVG/setting.svg' alt='' class="imgTheme">
+					</div>
+					<div class='settingsData__text theme-colorDark'>
+						Настройки
+					</div>
+				</div>
+				<div class='statisticsData no-select'>
+					<div class='statisticsData__img'>
+						<img src='SVG/statistics.png' alt='' class="imgTheme" width="30">
+					</div>
+					<div class='statisticsData__text theme-colorDark'>
+						Статистика
+					</div>
+				</div>
+				<div class="historyData" style="display: none;">
+					<div class='historyData__img'>
+						<img src='SVG/history.png' alt='' class="imgTheme" width="30">
+					</div>
+					<div class='historyData__text theme-colorDark'>
+						История
+					</div>
+				</div>
+			</div>
+			<div class="themeBtn">
+				<img src="" alt="#" height="30" title="Тема" class="themeImg imgTheme">
+			</div>
+		</div>
+		<div id="profil-data">
+			<div class="profil-data__title">
+				<div class="avatar  accountData__img">
+					<img src='SVG/data-user.png' alt='' width='30'>
+					<div class="container" title="Изменить аватар">
+						<div class="editProfil">
+							<img class = "pensil_profile" src='SVG/pensil.svg' fill="black" alt='' width='10'>
+						</div>
+					</div>
+				</div>
+				<br>
+				<div id="titleNameProfilUser"></div>
+			</div>
+			<div class="profil-data__body">
+				<div class="nameProfil">
+					Имя профиля
+					<br>
+					<textarea name="name_value" id="name_value" class="name_value"></textarea>
+				</div>
+				<div class="dataProfil">
+					<div class="sizeStorage">
+						Хранилище:
+						<div class="dataNumberSize">
+							<div class="dataNumber">
+								<span class="engagedData"></span>
+								<span class="all-size"></span>
+							</div>
+							<div class="sizeElem">
+								<div class="engagedSize"></div>
+							</div>
+						</div>
+						<div class="controlStorageData">
+							<button id="openControl">Управление хранилищем</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='data-body theme-bkCard'>
+			<div class='calendarProduct'>
+				<div class='nameProduct theme-colorDark'>
+					<h2>Календарь</h2>
+					<img src='SVG/calendar-icon.svg' alt='' width='30'>
+
+				</div>
+				<div class='deskriptionProduct theme-colorDark'>
+					Благодаря нашему новому продукту <strong class='strong'>Календарь</strong> вы теперь можете удобно располагать своим временем, и строить свои графики расписания заданий. Удобного пользования!
+					<br>
+					<span class='ruleUsed theme-colorDark'>
+						Перед использованием продукта ознакомтесь с <a href='' class="theme-colorDark">Условием пользования</a>
+					</span>
+				</div>
+			</div>
+			<div class='bodyPageData theme-bkCard'>
+				<div class='thisDate theme-bkDark'>
+					<div class="thisDate__filterTask">
+					    <div class="filterTask__column">
+					        <div class="filterTask__name">
+					            <div class="filterTask__nameEl no-select">
+					                <div class="filterTask__img theme-bkWhile">
+					                    <img src="SVG/menu.svg" alt="#" height="16" width="16">
+					                    Фильтры
+					                </div>
+					            </div>
+					        </div>
+
+					        <!-- Выпадающее меню -->
+					        <div class="filterTask__dropdown theme-bkCard">
+					            <div class="thisDate__note no-select">
+					                <div class="thisDate__noteData theme-bkWhile">
+					                    <img src="SVG/notebook-with-text-stroke-symbol-for-interface-tool_icon-icons.com_57788.svg" alt="#" height="16" width="16">
+					                    Заметки
+					                </div>
+					            </div>
+					            <div class="thisDate__task no-select">
+					                <div class="thisDate__taskBody theme-bkWhile">
+					                    <img src="SVG/list_tasks_to_do_notes_clipboard_icon_188622.svg" alt="#" height="16" width="16">
+					                    Задачи
+					                </div>
+					            </div>
+					            <div class="thisDate__important no-select">
+					                <div class="thisDate__importantBody theme-bkWhile">
+					                    <img src="SVG/star-regular.svg" alt="#" height="16" width="16">
+					                    Важность
+					                </div>
+					            </div>
+					            <div class="thisDate__time no-select">
+					                <div class="thisDate__timeBody theme-bkWhile">
+					                    <img src="SVG/time.png" alt="#" height="16" width="16">
+					                    Время
+					                </div>
+					            </div>
+					            <div class="thisDate__active no-select">
+					                <div class="thisDate__activeBody theme-bkWhile">
+					                    ⏰
+					                    Активное
+					                </div>
+					            </div>
+					        </div>
+					    </div>
+					</div>
+
+					<div class="thisDateBodyData">
+						<div class='thisDate__icon1'>
+							<img class='thisDate__icon imgTheme' src='SVG/strelka.svg' alt=''>
+						</div>
+						<div class='thisDate__date theme-colorDark'>
+							<span class='date1'>01.01.2021</span>
+							--
+							<span class='date2'>07.01.2021</span>
+						</div>
+						<div class='thisDate__icon2'>
+							<img class='thisDate__icon1 imgTheme' src='SVG/strelka.svg' alt=''>
+						</div>
+					</div>
+					<div class="search">
+						<div class="searchContainer">
+							<div class="icon imgTheme">
+								<svg width="15" class="svg__titlePage" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+	                            <path d="M14.5001 13.7929L10.7241 10.0169C11.6314 8.92758 12.0839 7.53038 11.9873 6.11596C11.8908 4.70153 11.2526 3.37879 10.2057 2.42288C9.15867 1.46698 7.78347 0.951515 6.36612 0.983723C4.94877 1.01593 3.5984 1.59333 2.59593 2.59581C1.59345 3.59828 1.01605 4.94865 0.983845 6.366C0.951637 7.78335 1.4671 9.15855 2.423 10.2055C3.37891 11.2525 4.70165 11.8907 6.11608 11.9872C7.5305 12.0838 8.9277 11.6313 10.017 10.7239L13.7931 14.5L14.5001 13.7929ZM2.00012 6.5C2.00012 5.60998 2.26404 4.73995 2.75851 3.99993C3.25297 3.25991 3.95578 2.68313 4.77804 2.34254C5.60031 2.00194 6.50511 1.91283 7.37802 2.08646C8.25094 2.2601 9.05276 2.68868 9.6821 3.31802C10.3114 3.94735 10.74 4.74918 10.9137 5.62209C11.0873 6.495 10.9982 7.3998 10.6576 8.22207C10.317 9.04434 9.7402 9.74714 9.00018 10.2416C8.26016 10.7361 7.39013 11 6.50012 11C5.30705 10.9987 4.16323 10.5241 3.3196 9.68052C2.47597 8.83689 2.00144 7.69306 2.00012 6.5Z" fill="#2A254B"></path>
+						    </svg>
+							</div>
+							<div class="searchColumn">
+							    <input type="text" id="searchInp" class="theme-bkCard theme-colorDark" placeholder="Глобальний пошук">
+							    <ul id="results" class="resultsList theme-bkDark theme-colorDark">
+							    	
+							    </ul>
+							</div>
+						</div>						
+					</div>
+				</div>
+				<div class='dataCalendar theme-bkDark'>
+					<div class="modalWindowStyle"></div>
+					<div class="historyBody"  style="display: none;">
+						<div class='historyData__title'>
+							<div class='historyData__titleCont theme-colorDark'>
+								История
+							</div>
+							<div class='historyData__close'>
+								<svg viewBox='0 0 24 24' class='historyData__cl svgTheme' fill='black'>
+                                    <polygon points='19,6.4 17.6,5 12,10.6 6.4,5 5,6.4 10.6,12 5,17.6 6.4,19 12,13.4 17.6,19 19,17.6 13.4,12 '></polygon>
+								</svg>
+							</div>
+						</div>
+						<div class="historyData">
+							<div class="endAction">
+								<div class="endAction__name">Последнее действие:</div>
+								<div class="endAction__body">
+									<div class="cansel_endAction">
+										<button id="cansel_endActionBtn">Отменить</button>
+									</div>
+								</div>
+							</div>
+							<div class="history"></div>
+						</div>
+					</div>
+					<div class="statisticsBody">
+						<div class='statisticsData__title'>
+							<div class='statisticsData__titleCont theme-colorDark'>
+								Статистика
+							</div>
+							<div class='statisticsData__close'>
+								<svg viewBox='0 0 24 24' class='statisticsData__cl svgTheme' fill='black'>
+                                    <polygon points='19,6.4 17.6,5 12,10.6 6.4,5 5,6.4 10.6,12 5,17.6 6.4,19 12,13.4 17.6,19 19,17.6 13.4,12 '></polygon>
+								</svg>
+							</div>
+						</div>
+						<div class="statisticEl">
+							<div class="statisticOfThisMonth theme-colorDark">Статистика за месяц</div>
+							<div class="graphic">	
+								<div id="chartContainer"></div>
+							</div>
+							<div class="statisticScali">
+								<div class="statistic_active">
+									<div class="statistic_actName theme-colorDark">Назначено</div>
+									<div class="statistic_actScali">
+										<div class="actScali scali"></div>
+									</div>
+									<div class="statistic_actNm theme-colorDark">1</div>
+								</div>
+								<div class="statistic_notactive">
+									<div class="statistic_notactName theme-colorDark">Просрочено</div>
+									<div class="statistic_notactScali">
+										<div class="notactScali scali"></div>
+									</div>
+									<div class="statistic_notactNm theme-colorDark">1</div>
+								</div>
+								<div class="statistic_completed">
+									<div class="statistic_completedName theme-colorDark">Выполнено</div>
+									<div class="statistic_completedScali">
+										<div class="completedScali scali"></div>
+									</div>
+									<div class="statistic_completedNm theme-colorDark">1</div>
+								</div>
+								<div class="statistic_all">
+									<div class="statistic_allName theme-colorDark">Всего</div>
+									<div class="statistic_allScali">
+										<div class="allScali scali"></div>
+									</div>
+									<div class="statistic_allNm theme-colorDark">10</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class='newTaskCreate theme-bkCard' style="z-index: 10;">
+						<div class='newTaskCreate__title settingData__title'>
+							<div class='newTaskCreate__name'>
+								<p class='settingData__titleCont theme-colorDark'>Новая задача</p>
+							</div>
+							<div class='newTaskCreate__close'>
+								<svg viewBox='0 0 24 24' class='settingData__cl svgTheme' fill='black'>
+                                    <polygon points='19,6.4 17.6,5 12,10.6 6.4,5 5,6.4 10.6,12 5,17.6 6.4,19 12,13.4 17.6,19 19,17.6 13.4,12 '></polygon>
+								</svg>
+							</div>
+						</div>
+						<div class='newTaskCreate__body'>
+							<div class='typeTask'>
+								<p>Тип:</p>
+								<div class='typeTask__data'>
+									<div class='typeTask__choice'>
+										<div class='typeTask__txt theme-colorDark'>
+											Выбирите тип 
+										</div>
+										<div class='svg'>
+											<svg class='typeTask__svg svgTheme' xmlns='http://www.w3.org/2000/svg' height='13' width='13' viewBox='0 0 320 512'><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d='M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z'></path></svg>
+										</div>
+									</div>
+									<div class='typeTask__elem'>
+										<div class='elem' id='type1 theme-colorDark'>Задача</div>
+										<div class='elem' id='type2 theme-colorDark'>Заметка</div>
+									</div>
+								</div>
+							</div>
+							<div class='dateTask'>
+								<p class=" theme-colorDark">Дата выполнения задания</p>
+								<div class='inpDate'>
+									<div id='inpDateTask'>
+										<input type='date' class='inpDataTask' min="">
+										<p class="theme-colorDark">*Дату всегда можно изменить в задании/заметке</p>
+										<button id='testBtn'>Консоль!</button>
+									</div>
+								</div>
+							</div>
+							<div class='timeTask'>
+								<p class="theme-colorDark">Время выполнения задания</p>
+								<div class='inpTime'>
+									<div class='inpTimeTask'>
+										<input type='time' class='inpTimeData' min="">
+										<p class="theme-colorDark">*Время всегда можно изменить в задании/заметке</p>
+									</div>
+								</div>
+							</div>
+							<div class='dataTextTask'>
+								<p>Задача / Заметка</p>
+								<div class='textTask'>
+									<textarea class='textTaskData'></textarea>
+									<p class="textNewtaskData theme-colorDark">*Не менее 10 символов</p>
+								</div>
+							</div>
+							<div class="impotantTask">
+								<p class="theme-colorDark">Укажите важность выполнения:</p>
+								<div class="impotantTaskData">
+									<div class="star-impotant no-select">
+										<img src="SVG/star-regular.svg" alt="" class="star" height="35" width="35">
+										<img src="SVG/star-regular.svg" alt="" class="star" height="35" width="35">
+										<img src="SVG/star-regular.svg" alt="" class="star" height="35" width="35">
+										<img src="SVG/star-regular.svg" alt="" class="star" height="35" width="35">
+										<img src="SVG/star-regular.svg" alt="" class="star" height="35" width="35">
+									</div>
+								</div>
+								<span class="theme-colorDark">Звезд: <span class="star-numbers"></span></span>
+							</div>
+							<div class='dataCreate'>
+								<div class='btnCreateTask'>
+									<form action='#' class='formBtnCr'>
+										<button class='cteateTaskBtn theme-colorDark'>Создать!</button>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class='settingDataContent theme-bktransparent'>
+						<div class='settingData__title'>
+							<div class='settingData__titleCont theme-colorDark'>
+								Настройки
+							</div>
+							<div class='settingData__close'>
+								<svg viewBox='0 0 24 24' class='settingData__cl svgTheme' fill='black'>
+                                    <polygon points='19,6.4 17.6,5 12,10.6 6.4,5 5,6.4 10.6,12 5,17.6 6.4,19 12,13.4 17.6,19 19,17.6 13.4,12 '></polygon>
+								</svg>
+							</div>
+						</div>
+						<div class="setting">
+							<div class="setingItem" id="theme">
+								<span class="themeName theme-colorDark">Тема:</span>
+								<div class="setting-form">
+									<form action="#">
+									    <label class="lableForSetting theme-colorDark">
+									        <input type="radio" name="theme" id="night-theme" value="night" class="radioBtn">
+									        Темная
+									    </label>
+									    <br>
+									    <label class="lableForSetting theme-colorDark">
+									        <input type="radio" name="theme" id="day-theme" value="day" class="radioBtn">
+									        Светлая
+									    </label>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- <div class='openTask'>
+						<div class='openTask__title settingData__title'>
+							<div class='openTask__titleData settingData__titleCont'>
+								Данные
+							</div>
+							<div class='openTask__titleMenu'>
+								<div class='openTask__createEnd' title='Отметить как выполненное'>
+									<img src='SVG/galochkaElem.svg' alt='#'>
+								</div>
+								<div class='openTask__delete' title='удалить'>
+									<img src='SVG/delete.svg' alt='#'>
+								</div>
+								<div class='openTask__edit' title='изменить'>
+									<img class='pensilDataSv' src='SVG/pensil.svg' alt='#' width='19' height='19'>
+								</div>
+								<div class='openTask__close' title='закрыть'>
+									<svg viewBox='0 0 24 24' class='openTask__cl' fill='black'>
+	                                    <polygon points='19,6.4 17.6,5 12,10.6 6.4,5 5,6.4 10.6,12 5,17.6 6.4,19 12,13.4 17.6,19 19,17.6 13.4,12 '></polygon>
+									</svg>
+								</div>
+							</div>
+						</div>
+						<div class='openTask__body'>
+							<div class='openTask__content'>
+								<div class='openTask__contentData'><span class='typeOpenTask'>Задача: </span>Помыть посуду, сделать уроки: Алгебра, Геометрия, Биология, Укр мова, Физика, Химия, Английский</div>
+							</div>
+							<div class='openTask__time'>
+								<div class='openTask__timeData'>
+									 Время сдачи: <span>15:02</span>
+								</div>
+							</div>
+							<div class='openTask__date'>
+								<div class='openTask__dateData'>
+									Дата сдачи: <span>3.9.2024</span>
+								</div>
+							</div>
+						</div>
+					</div> -->
+					
+					<div class='dataDateMain theme-bkDark'>
+						<div class='day day1'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>пн</div>
+								<div class='dayDate dayDateStart'>01</div>
+							</div>
+							<div class='dataDate'>
+
+							</div>
+						</div> 
+						<div class='day day2'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>вт</div>
+								<div class='dayDate'>02</div>
+							</div>
+							<div class='dataDate'>
+
+							</div>
+						</div> 
+						<div class='day day3'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>ср</div>
+								<div class='dayDate'>03</div>
+							</div>
+							<div class='dataDate'>
+								
+							</div>
+						</div> 
+						<div class='day day4'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>чт</div>
+								<div class='dayDate'>04</div>
+							</div>
+							<div class='dataDate'>
+
+							</div>
+						</div> 
+						<div class='day day5'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>пт</div>
+								<div class='dayDate'>05</div>
+							</div>
+							<div class='dataDate'>
+
+							</div>
+						</div> 
+						<div class='day day6'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>сб</div>
+								<div class='dayDate'>06</div>
+							</div>
+							<div class='dataDate'>
+
+							</div>
+						</div> 
+						<div class='day day7'>
+							<div class='titleDay theme-colorDark'>
+								<div class='dayName'>вс</div>
+								<div class='dayDate dayDateEnd'>07</div>
+							</div>
+							<div class='dataDate'>
+
+							</div>
+						</div> 
+					</div>
+					<div class='bekThisDate'>
+						<img class='thisDate__icon iconThisDt' src='SVG/strelka.svg' alt=''>
+					</div>
+
+					<div class='dataThisDate theme-bkDark'>
+						<div class='thisDate__title'>
+							<div class='thisDate__titleDt theme-colorDark'>
+								Меню
+							</div>
+							<div class='thisDate__close'>
+								<svg viewBox='0 0 24 24' class='GfYBMd ZpAvdd svgTheme' fill='black'>
+                                    <polygon points='19,6.4 17.6,5 12,10.6 6.4,5 5,6.4 10.6,12 5,17.6 6.4,19 12,13.4 17.6,19 19,17.6 13.4,12 '></polygon>
+								</svg>
+
+							</div>
+						</div>
+						<div class="itemMenu no-select">
+							<div class="itemThisDate itemMenuEl activeMenuit">
+								Что сегодня
+							</div>		
+							<div class="itemFindOfDate itemMenuEl">
+								Период
+							</div>		
+							<div class="itemAllCalendar itemMenuEl">
+								Месяц
+							</div>		
+						</div>
+						<div class="containerItemBody">
+							<div class="thisDateContainer itemMenuBody" style="transform: translateX(0%)">
+								<div class='thisDate__nameDt theme-colorDark'>
+									Что сегодня
+								</div>
+								<div class='thisDateDataContent theme-colorDark'>
+									
+								</div>
+								<div class='thisDate__dataDate'>
+									<div class='myMeble theme-colorDark'>
+										<div class='myMeble__title'>
+											Мои заметки сегодня:
+										</div>
+										<div class='myMeble__dataContent'>
+											
+										</div>
+									</div>
+									<div class='myTask theme-colorDark'>
+										<div class='myTask__title'>
+											Мои задания на сегодня:
+										</div>
+										<div class='myTask__dataContent'>
+											
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="findOfDate itemMenuBody" style="transform: translateX(100%)">
+								<div class="findOfDate__valueDate">
+									<div class="findOfDate__name">
+										<span>Поиск задач по диапазону дат</span>
+									</div>
+									<div class="findOfDate__inp">
+										<div class="findOfDate__startDate">
+											От
+											<input type="date">
+										</div>
+										<div class="findOfDate__endDate">
+											До
+											<input type="date">
+										</div>
+										<div class="findOfDate__filterBtn">
+										    <button class="filterBtn">Показать</button>
+										</div>
+
+									</div>
+								</div>
+								<div class="findOfDate__container"></div>
+							</div>
+							<div class="allCalendar itemMenuBody" style="transform: translateX(100%)">
+								<div class="tableData">
+									<table id="tableMonth">
+										<thead>
+											<tr>
+												<th>ПН</th>
+												<th>ВС</th>
+												<th>СР</th>
+												<th>ЧТ</th>
+												<th>ПТ</th>
+												<th>СБ</th>
+												<th>ВС</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+											</tr>
+											<tr>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+											</tr>
+											<tr>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+											</tr>
+											<tr>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+											</tr>
+											<tr>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+												<th class="numDay">-</th>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>					
+					</div>
+				</div>
+				<div class='nemTaskData'>
+						<button class='newTask__btn'>Создать дело
+							<img src='SVG/plus-solid.svg' alt='' width='14'>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script type="text/javascript" src="JS/indexedDB/indexedDB.js"></script>
+
+	<script type="text/javascript" src='JS/app/titleDay.js'></script>
+	<script type="text/javascript" src='JS/styleJS/styleJs.js'></script>
+	<script type="text/javascript" src='JS/app/scriptClass.js'></script>
+	<script type="text/javascript" src='JS/app/dayJs.js'></script>
+	<script type="text/javascript" src="JS/app/changeTask.js"></script>
+	<script type="text/javascript" src='JS/app/appCreateTask.js'></script>	
+	<script type="text/javascript" src='JS/app/dayMonth.js'></script>
+	<script type="text/javascript" src="JS/app/profil.js"></script>
+	<script type="text/javascript" src='JS/app/search.js'></script>
+	<!-- <script type="text/javascript" src='JS/app/history.js'></script>		 -->
+
+	<script type="text/javascript" src='JS/dateJs/dateApp.js'></script>
+	<script type="text/javascript" src='JS/styleJS/appStyle.js'></script>	
+
+	<script type="text/javascript" src='JS/setting/theme.js'></script>	
+	<script type="text/javascript" src='JS/setting/output.js'></script>	
+
+</body>
+</html>
